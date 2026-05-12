@@ -1,16 +1,17 @@
 package main
 
 import (
-	"net/http"
-
 	"github.com/gin-gonic/gin"
 )
 
+//Spin up two containerised webservers. Query one, and it will query another
+
 func main() {
 	router := gin.Default()
-	router.LoadHTMLGlob("*.html")
-	router.GET("/hello", func(c *gin.Context) {
-		c.HTML(http.StatusOK, "hello.html", nil)
+	router.GET("/hello2", func(c *gin.Context) {
+		c.JSON(200, gin.H{
+			"message": "hello",
+		})
 	})
 	router.Run() // listens on 0.0.0.0:8080 by default
 }

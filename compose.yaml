@@ -1,6 +1,19 @@
 services:
-  web:
-    build: .
+
+  service-a:
+    build: ./imagerService
     ports:
-      - "8080:8080"
-    restart: always
+      - "8081:8080" # Map host port 8081 to container port 8080
+    networks:
+      - app-network
+
+  service-b:
+    build: ./mainService
+    ports:
+      - "8082:8080" # Map host port 8082 to container port 8080
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
